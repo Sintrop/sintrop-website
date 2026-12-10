@@ -14,6 +14,7 @@ const STATIC_PATHS: { path: string; priority: number }[] = [
   { path: "/tutorials", priority: 0.7 },
   { path: "/about", priority: 0.6 },
   { path: "/regeneration-credit/privacy-policy", priority: 0.3 },
+  { path: "/desktop-apps/privacy-policy", priority: 0.3 },
 ];
 
 function alternates(path: string) {
