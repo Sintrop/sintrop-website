@@ -24,7 +24,7 @@ export function Header({ t }: Props) {
       </Link>
 
       <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
-        {NAV_LINKS.map((link) => (
+        {NAV_LINKS.filter((link) => link.href !== "/run-a-node").map((link) => (
           <Link
             key={link.href}
             href={link.href}

@@ -1,5 +1,5 @@
 /**
- * Canonical Sintrop mainnet (and Sequoia testnet) parameters. Every page that
+ * Canonical Sintrop mainnet parameters. Every page that
  * shows connection details, wallet config or node commands reads from here.
  */
 export const SINTROP_MAINNET = {
@@ -15,13 +15,9 @@ export const SINTROP_MAINNET = {
   httpPort: 8545,
 } as const;
 
-export const SINTROP_TESTNET = {
-  name: "Sequoia",
-  chainId: 1600,
-  explorerUrl: "https://sequoia.sintrop.com",
-  p2pPort: 30303,
-  httpPort: 8545,
-} as const;
+/** Page of an address or contract in the block explorer. */
+export const addressUrl = (address: string) =>
+  `${SINTROP_MAINNET.explorerUrl}/address/${address}`;
 
 export const CLIENT_REPO = "https://github.com/sintrop/go-sintrop";
 export const CLIENT_RELEASES = "https://github.com/sintrop/go-sintrop/releases";

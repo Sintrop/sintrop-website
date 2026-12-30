@@ -1,7 +1,6 @@
 {
   "seo-title": "Build on Sintrop",
   "seo-description": "Deploy EVM smart contracts to the Sintrop impact blockchain with Hardhat, Foundry or Remix. Network config, a sample contract and step-by-step commands.",
-
   "navRunANode": "Run a node",
   "navBuild": "Build",
   "navNetwork": "Network",
@@ -17,22 +16,19 @@
   "discord": "Discord",
   "language": "Language",
   "explorer": "Block explorer",
-
   "heroKicker": "Build on Sintrop",
   "heroTitle": "Deploy a contract with the tools you already use",
   "heroLead": "The Sintrop Virtual Machine is EVM-compatible. Write Solidity, point Hardhat, Foundry or Remix at the network, and ship an impact application without high gas fees.",
   "heroCtaStart": "Jump to the deploy guide",
-
   "whyTitle": "Why build here",
   "why1Title": "Low, predictable fees",
   "why1Desc": "SIN is a pure gas utility token with no pre-mine. Complex contracts stay affordable for the people who use them.",
   "why2Title": "Nothing new to learn",
-  "why2Desc": "Same Solidity, same bytecode, same wallets. Your existing toolchain works by adding one network entry.",
+  "why2Desc": "Same Solidity, same wallets. Your existing toolchain works once you add a network entry and set the EVM version.",
   "why3Title": "Users who care about impact",
-  "why3Desc": "The ecosystem is built around social and environmental applications — not speculation.",
+  "why3Desc": "The ecosystem is built around social and environmental applications, not speculation.",
   "why4Title": "Decentralization by default",
   "why4Desc": "Avoid privileged owner functions where you can. When setup requires them, call renounceOwnership afterwards.",
-
   "connectTitle": "Network configuration",
   "connectLead": "The same values for every tool and wallet.",
   "connectNetworkName": "Network name",
@@ -42,41 +38,34 @@
   "connectExplorer": "Explorer",
   "copy": "Copy",
   "copied": "Copied",
-
   "guideTitle": "Deploy the sample contract",
   "guideLead": "A minimal impact registry. Pick your tool and follow the steps.",
   "guideTool": "Tool",
   "guideToolHardhat": "Hardhat",
   "guideToolFoundry": "Foundry",
   "guideToolRemix": "Remix",
-
   "sampleTitle": "The contract",
   "sampleDesc": "Save this as ImpactRegistry.sol. Anyone can publish a claim; the full list stays readable on-chain.",
-
   "hardhatStep1Title": "Add the network",
-  "hardhatStep1Desc": "Add a sintrop entry to your Hardhat config. Keep the deployer key in an environment variable, never in the file.",
+  "hardhatStep1Desc": "Add a sintrop entry to your Hardhat config. Keep the deployer key in an environment variable, never in the file. Keep the EVM version at paris: newer ones use instructions the network does not have.",
   "hardhatStep2Title": "Deploy",
   "hardhatStep2Desc": "Run your deploy script against the network. Hardhat prints the deployed address.",
-
   "foundryStep1Title": "Add the RPC endpoint",
-  "foundryStep1Desc": "Register the network in foundry.toml so you can refer to it by name.",
+  "foundryStep1Desc": "Register the network in foundry.toml so you can refer to it by name. Keep the EVM version at paris: newer ones use instructions the network does not have.",
   "foundryStep2Title": "Deploy",
-  "foundryStep2Desc": "Use forge create with the Sintrop RPC and your deployer key from the environment.",
-
+  "foundryStep2Desc": "Use forge create with the Sintrop RPC and your deployer key from the environment. The --legacy flag is required, since the network has no base fee.",
   "remixStep1Title": "Add Sintrop to your wallet",
   "remixStep1Desc": "In your wallet, add a custom network with the RPC URL and chain ID above. Fund the account with a little SIN for gas.",
   "remixStep2Title": "Compile and deploy",
-  "remixStep2Desc": "In Remix, compile the contract, then in the Deploy tab choose the \"Injected Provider\" environment so it uses your wallet on Sintrop. Confirm the transaction.",
+  "remixStep2Desc": "In Remix, set the EVM version to paris in the advanced compiler settings and compile the contract. In the Deploy tab, choose the \"Injected Provider\" environment to use your wallet on Sintrop and confirm the transaction.",
   "remixStep3Title": "No wallet extension?",
   "remixStep3Desc": "Choose the \"Custom - External Http Provider\" environment and enter the RPC URL directly.",
-
   "afterTitle": "After deploying",
-  "after1": "Open the transaction on the explorer to confirm the contract address and code.",
-  "after2": "Interact from a script, a frontend, or the explorer's read/write tabs.",
+  "after1": "Open the transaction in the explorer to confirm the contract address.",
+  "after2": "Open the address in Sintrop Core to publish the source code, check that it matches and use the functions.",
   "after3": "If your contract is Ownable and setup is done, send renounceOwnership() to keep it trustless.",
-
   "moreTitle": "Go deeper",
   "moreContracts": "Example contracts on GitHub",
-  "moreWhitepaper": "Whitepaper — the Sintrop Virtual Machine",
+  "moreWhitepaper": "Whitepaper: the Sintrop Virtual Machine",
   "moreDiscord": "Ask in the Discord"
 }

@@ -1,161 +1,53 @@
-export interface AppsProps {
-  title: string;
+import { CORE_REPO } from "@/lib/links";
+
+/** Apps of the Sintrop network, the same list shown in Sintrop Core. */
+export interface AppProps {
+  name: string;
+  /** i18n key of the description */
+  description: string;
   image: string;
-  shortDescription: string;
-  longDescription: string;
-  mainnet: boolean,
-  live: boolean,
-  externalApp: boolean,
-  linkApp: string;
-  createdAt: string;
-  links: { title: string; href: string; }[]
-
+  website?: string;
+  contract: string;
+  code: string;
 }
 
-export const appsList = {
-  explorerMainnet: {
-    title: 'sintropExplorer',
-    image: 'https://www.sintrop.com/assets/images/icon-chain.png',
-    shortDescription: 'descrição curta',
-    longDescription: 'descrição longa',
-    mainnet: true,
-    live: true,
-    externalApp: false,
-    linkApp: 'https://explorer.sintrop.com',
-    createdAt: '2025-03-02 00:00:00',
-    links: [
-      {
-        title: 'Launch App',
-        href: 'https://explorer.sintrop.com'
-      },
-      {
-        title: 'Github',
-        href: 'https://github.com/sintrop/sintropscan-frontend'
-      }
-    ]
-  } as AppsProps,
-  sequoiaExplorer: {
-    title: 'sequoiaExplorer',
-    image: 'https://www.sintrop.com/assets/images/icon-chain.png',
-    shortDescription: 'descrição curta',
-    longDescription: 'descrição longa',
-    mainnet: false,
-    live: true,
-    externalApp: false,
-    linkApp: 'https://sequoia.sintrop.com',
-    createdAt: '2024-11-20 00:00:00',
-    links: [
-      {
-        title: 'Launch App',
-        href: 'https://sequoia.sintrop.com'
-      },
-      {
-        title: 'Github',
-        href: 'https://github.com/sintrop/sintropscan-frontend'
-      }
-    ]
-  } as AppsProps,
-  regenerationCredit: {
-    title: 'regenerationCredit',
-    image: 'https://www.sintrop.com/assets/token.png',
-    shortDescription: 'shortDescriptionRC',
-    longDescription: 'longDescriptionRC',
-    mainnet: true,
-    live: true,
-    externalApp: false,
-    linkApp: 'https://regenerationcredit.org',
-    createdAt: '2025-10-10 00:00:00',
-    links: [
-      {
-        title: 'Website',
-        href: 'https://regenerationcredit.org'
-      },
-      {
-        title: 'Github',
-        href: 'https://github.com/sintrop/regeneration-credit'
-      }
-    ]
-  } as AppsProps,
-  sintropAppStore: {
-    title: 'App Store',
-    image: 'https://www.sintrop.com/assets/images/sintrop-store.png',
-    shortDescription: 'apps.appStore',
-    longDescription: 'apps.appStore',
-    mainnet: true,
-    live: true,
-    externalApp: false,
-    linkApp: '',
-    createdAt: '2025-10-10 00:00:00',
-    links: []
-  } as AppsProps,
-  education: {
-    title: 'Free Education Center',
-    image: 'https://ipfs.sintrop.com/ipfs/QmWqnH9dHwPSkVTfTc9DC1gHmm6svYMHMHswxbQa2fKmGU',
-    shortDescription: 'apps.education',
-    longDescription: 'apps.education',
-    mainnet: true,
-    live: true,
-    externalApp: false,
-    linkApp: 'https://education.sintrop.com',
-    createdAt: '2025-10-10 00:00:00',
-    links: [
-      {
-        title: 'Github',
-        href: 'https://github.com/Sintrop/operating-system/blob/main/contracts/FreeEducationCenter.sol'
-      }
-    ]
-  } as AppsProps,
-  whitePaperCenter: {
-    title: 'Whitepaper Center',
-    image: 'https://ipfs.sintrop.com/ipfs/QmbTAWqwru1FNcKCeXWdTWMeRYhGZ4ciKa39BBFj1M8QbU',
-    shortDescription: 'apps.whitepaperCenter',
-    longDescription: 'apps.whitepaperCenter',
-    mainnet: true,
-    live: true,
-    externalApp: false,
-    linkApp: '',
-    createdAt: '2025-10-10 00:00:00',
-    links: [
-      {
-        title: 'Github',
-        href: 'https://github.com/Sintrop/operating-system/blob/main/contracts/WhitepaperCenter.sol'
-      }
-    ]
-  } as AppsProps,
-  globalPlantCatalog: {
-    title: 'Global Plant Catalog',
-    image: 'https://ipfs.sintrop.com/ipfs/QmaHPPKadFghQ4Rc7QNqtK23qd8rfj42ujZEvnzvX7s4Rc',
-    shortDescription: 'apps.globalPlant',
-    longDescription: 'apps.globalPlant',
-    mainnet: true,
-    live: true,
-    externalApp: false,
-    linkApp: '',
-    createdAt: '2025-10-10 00:00:00',
-    links: [
-      {
-        title: 'Github',
-        href: 'https://github.com/Sintrop/operating-system/blob/main/contracts/GlobalPlantCatalog.sol'
-      }
-    ]
-  } as AppsProps,
-  humansPeaceTreaty: {
-    title: 'Humans Peace Treaty',
-    image: 'https://ipfs.sintrop.com/ipfs/QmbMJsJNx3XXnwCrTpuhzqRnfmTgMD5YNHxzpJru33Tr8K',
-    shortDescription: 'apps.humansPeaceTreaty',
-    longDescription: 'apps.humansPeaceTreaty',
-    mainnet: true,
-    live: true,
-    externalApp: false,
-    linkApp: '',
-    createdAt: '2025-10-10 00:00:00',
-    links: [
-      {
-        title: 'Github',
-        href: 'https://github.com/Sintrop/operating-system/blob/main/contracts/HumansPeaceTreaty.sol'
-      }
-    ]
-  } as AppsProps,
-}
+export const RC_TOKEN_ADDRESS = "0x3130e3B0D5A7383D70f199257Da6080615040D2F";
 
-export type AppsName = keyof typeof appsList;
+export const appsList: AppProps[] = [
+  {
+    name: "Regeneration Credit",
+    description: "apps.regenerationCredit",
+    image: "/assets/token.png",
+    website: "https://regenerationcredit.org",
+    contract: RC_TOKEN_ADDRESS,
+    code: "https://github.com/Sintrop/regeneration-credit",
+  },
+  {
+    name: "Regeneration Credit Market",
+    description: "apps.market",
+    image: "/assets/token.png",
+    contract: "0xf72B05CcAEFf94512e92Fa9e4557b98e8Fd40180",
+    code: `${CORE_REPO}/deployments/mainnet/RegenerationCreditMarket/v1`,
+  },
+  {
+    name: "Sinswap",
+    description: "apps.sinswap",
+    image: "/assets/images/apps/sinswap.svg",
+    contract: "0xC228e17aE700da01087B0e475c41CF0D98E9b7A1",
+    code: `${CORE_REPO}/deployments/mainnet/UniswapV2Router02/v1`,
+  },
+  {
+    name: "Humans Peace Treaty",
+    description: "apps.humansPeaceTreaty",
+    image: "/assets/images/apps/humans-peace-treaty.svg",
+    contract: "0xBB8dC9d71718Ec0148C19ca66Ce1EfdB0f3EcF51",
+    code: `${CORE_REPO}/deployments/mainnet/HumansPeaceTreaty/v2`,
+  },
+  {
+    name: "SIN Gas Distributor",
+    description: "apps.gasDistributor",
+    image: "/assets/images/apps/sin-gas-distributor.svg",
+    contract: "0xEa5dF861568038860cc3c7FEe4f44E28C71Db31D",
+    code: `${CORE_REPO}/deployments/mainnet/SinGasDistributor/v1`,
+  },
+];

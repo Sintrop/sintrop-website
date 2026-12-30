@@ -10,7 +10,7 @@ import {
   LanguagesAvailablesForTutorials,
   tutorialsListPerLanguage,
 } from "../tutorialsList";
-import { getContentMDFromGitHub } from "@/src/services/github";
+import { getTutorialHtml } from "../getTutorialHtml";
 
 export const revalidate = 3600;
 
@@ -59,11 +59,7 @@ export default async function Tutorial({ params }: Props) {
     return redirect("/tutorials");
   }
 
-  const contentMDTutorial = await getContentMDFromGitHub({
-    pathFile: tutorial.pathFile,
-    repo: tutorial.repo,
-    username: tutorial.username,
-  });
+  const contentMDTutorial = await getTutorialHtml(tutorial);
 
   return (
     <TranslationsProvider

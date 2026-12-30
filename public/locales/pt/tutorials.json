@@ -11,8 +11,6 @@
   "descOperationAndCommands": "Tutorial com comandos e operações mais comuns na rede.",
   "howToRunASintropNodeWithDocker": "Como rodar um node na Sintrop com Docker",
   "descHowToRunASintropNodeWithDocker": "Tutorial com os passos para rodar um node na Sintrop com o Docker. Faça parte da rede e ajude a tornar o mundo um lugar melhor.",
-  "howToRunASequoiaNodeWithDocker": "Como rodar um node na Sequoia Testnet com Docker",
-  "descHowToRunASequoiaNodeWithDocker": "Passos para rodar a Sequoia Testnet com Docker",
   "howToSoloMineSintrop": "Como minerar Sintrop",
   "descHowToSoloMineSintrop": "Minere Sintrop, faça parte da segurança da rede e seja recompensado com tokens quando encontrar blocos. Comece já!",
   "seeMoreDetails": "Veja mais detalhes",
@@ -36,11 +34,14 @@
   "footerPaths": "Comece agora",
   "footerProject": "Projeto",
   "footerCommunity": "Comunidade",
-  "status": "Status da rede",
   "explorer": "Explorador de blocos",
   "whitepaper": "Whitepaper",
   "heroKicker": "Tutoriais",
-  "tutorialsHeroTitle": "Tutoriais de nó e mineração",
-  "tutorialsHeroLead": "Materiais detalhados do repositório go-sintrop. Para um passo a passo guiado, comece pela página Rode um nó.",
-  "tutorialsRunNodeCta": "Configuração guiada do nó"
+  "tutorialsHeroTitle": "Tutoriais de uso da rede, nós e mineração",
+  "tutorialsHeroLead": "Guias passo a passo para usar a rede, rodar um nó ou um RPC e minerar. Para uma configuração guiada do nó, comece pela página Rode um nó.",
+  "tutorialsRunNodeCta": "Configuração guiada do nó",
+  "firstSteps": "Primeiros passos na rede",
+  "descFirstSteps": "Conecte uma carteira, consiga o primeiro SIN e use os apps da rede.",
+  "howToRunAnRpc": "Como criar o seu próprio RPC",
+  "descHowToRunAnRpc": "Monte um servidor RPC próprio, com domínio e HTTPS, para hospedar o seu aplicativo."
 }

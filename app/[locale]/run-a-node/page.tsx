@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer/Footer";
 import { CommandBlock } from "@/components/Copy/CommandBlock";
 import { NodeSetupBuilder, BuilderLabels } from "./NodeSetupBuilder";
 import { CLIENT_REPO, SINTROP_MAINNET } from "@/lib/network";
+import { tutorialPath } from "../tutorials/tutorialsList";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { ShieldCheck, Coins, SlidersHorizontal, Leaf } from "lucide-react";
 
@@ -47,9 +48,6 @@ export default async function RunANode({ params }: Props) {
       [
         "builderTitle",
         "builderLead",
-        "builderNetwork",
-        "builderNetworkMainnet",
-        "builderNetworkTestnet",
         "builderMethod",
         "builderMethodDocker",
         "builderMethodBinary",
@@ -207,12 +205,23 @@ export default async function RunANode({ params }: Props) {
           </div>
         </section>
 
-        <section className="container mx-auto px-5 py-16 lg:px-20 lg:py-24">
+        <section className="container mx-auto grid gap-6 px-5 py-16 md:grid-cols-2 lg:px-20 lg:py-24">
+          <div className="rounded-3xl border border-line bg-surface p-8 lg:p-12">
+            <h2 className="text-2xl md:text-3xl">{t("rpcTitle")}</h2>
+            <p className="mt-3 max-w-2xl text-ink-soft">{t("rpcDesc")}</p>
+            <Link
+              href={tutorialPath("howToRunAnRpc", locale)}
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline"
+            >
+              {t("rpcCta")}
+              <FiArrowRight size={15} />
+            </Link>
+          </div>
           <div className="rounded-3xl border border-line bg-surface p-8 lg:p-12">
             <h2 className="text-2xl md:text-3xl">{t("bootnodeTitle")}</h2>
             <p className="mt-3 max-w-2xl text-ink-soft">{t("bootnodeDesc")}</p>
             <Link
-              href="/tutorials/how-to-run-a-bootnode"
+              href={tutorialPath("howToRunABootnode", locale)}
               className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline"
             >
               {t("bootnodeCta")}

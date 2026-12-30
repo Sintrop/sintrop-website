@@ -14,4 +14,7 @@ export function whitepaperUrl(locale: string): string {
 
 export const DISCORD_URL = "https://discord.gg/dAGBBFnTM7";
 export const GITHUB_ORG_URL = "https://github.com/sintrop";
-export const STATUS_URL = "http://status.sintrop.com:3000";
+
+/** Published version of the Sintrop Core repository that holds the contracts linked in the site. */
+export const CORE_REPO =
+  "https://github.com/Sintrop/sintrop-core/tree/7522ea7240482542c9285d47ff71d2b15f134e71";

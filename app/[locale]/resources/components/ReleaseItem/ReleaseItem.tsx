@@ -1,15 +1,22 @@
 import { ReleaseProps } from "@/types/github";
 import { TType } from "@/types/t";
 import { format } from "date-fns";
+import { marked } from "marked";
 import { SystemItemDownload } from "./SystemItemDownload";
+import { ReleaseType, SystemNames } from "@/lib/releases";
 import Link from "next/link";
 
 interface Props {
   t: TType;
   release: ReleaseProps;
   latest?: boolean;
-  releaseType: "go-sintrop" | "sintrop-core";
+  releaseType: ReleaseType;
 }
+
+const SYSTEMS: Record<Props["releaseType"], SystemNames[]> = {
+  "go-sintrop": ["windows", "linux", "macosArm", "macosIntel", "macos"],
+  "sintrop-core": ["windows", "linux", "macos"],
+};
 
 export function ReleaseItem({ t, release, latest, releaseType }: Props) {
   return (
@@ -27,45 +34,33 @@ export function ReleaseItem({ t, release, latest, releaseType }: Props) {
         <p className="mt-1 text-xs text-ink-soft">
           {format(new Date(release?.created_at), "yyyy/MM/dd - kk:mm")}
         </p>
-        <p className="mt-3 text-sm text-ink-soft md:max-w-[80%]">
-          {release?.body}
-        </p>
+        {release?.body && (
+          <details className="mt-3 text-sm text-ink-soft md:max-w-[90%]">
+            <summary className="cursor-pointer font-semibold text-brand-deep">
+              {t("releaseNotes")}
+            </summary>
+            <div
+              className="markdown-content mt-3 [overflow-wrap:anywhere]"
+              dangerouslySetInnerHTML={{
+                __html: marked.parse(release.body, { async: false }),
+              }}
+            />
+          </details>
+        )}
       </div>
 
       <div className="flex flex-col w-full md:max-w-[50%] mt-10 md:mt-0">
         <h4 className="text-xl text-center lg:text-start">{t("download")}</h4>
         <div className="flex flex-wrap gap-5 justify-center mt-5 lg:mt-1 lg:justify-start">
-          <SystemItemDownload
-            t={t}
-            assets={release.assets}
-            system="windows"
-            releaseType={releaseType}
-          />
-
-          <SystemItemDownload
-            t={t}
-            assets={release.assets}
-            system="linux"
-            releaseType={releaseType}
-          />
-
-          {releaseType === "go-sintrop" && (
+          {SYSTEMS[releaseType].map((system) => (
             <SystemItemDownload
+              key={system}
               t={t}
-              assets={release.assets}
-              system="macos"
+              release={release}
+              system={system}
               releaseType={releaseType}
             />
-          )}
-
-          {releaseType === "sintrop-core" && (
-            <SystemItemDownload
-              t={t}
-              assets={release.assets}
-              system="macosarm"
-              releaseType={releaseType}
-            />
-          )}
+          ))}
         </div>
 
         <Link

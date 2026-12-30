@@ -9,14 +9,13 @@ import { CommandBlock } from "@/components/Copy/CommandBlock";
 import { NetworkParamsTable } from "@/components/NetworkParams/NetworkParamsTable";
 import { DeployGuide, DeployLabels } from "./DeployGuide";
 import { SINTROP_MAINNET } from "@/lib/network";
-import { DISCORD_URL, whitepaperUrl } from "@/lib/links";
+import { CORE_REPO, DISCORD_URL, whitepaperUrl } from "@/lib/links";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { Coins, Puzzle, HeartHandshake, ShieldCheck } from "lucide-react";
 
 const i18nNamespaces = ["build"];
 
-const CONTRACTS_REPO =
-  "https://github.com/Sintrop/operating-system/tree/main/contracts";
+const CONTRACTS_REPO = `${CORE_REPO}/contracts`;
 
 const SAMPLE_CONTRACT = `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;

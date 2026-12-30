@@ -38,30 +38,55 @@ interface Props {
 const RPC = SINTROP_MAINNET.rpcUrl;
 const CHAIN_ID = SINTROP_MAINNET.chainId;
 
-const HARDHAT_CONFIG = `// hardhat.config.ts
-import type { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox";
+const HARDHAT_CONFIG = `// hardhat.config.js
+require("@nomicfoundation/hardhat-toolbox");
 
-const config: HardhatUserConfig = {
-  solidity: "0.8.24",
+module.exports = {
+  solidity: {
+    version: "0.8.27",
+    settings: {
+      optimizer: { enabled: true, runs: 200 },
+      evmVersion: "paris",
+    },
+  },
   networks: {
     sintrop: {
       url: "${RPC}",
       chainId: ${CHAIN_ID},
-      accounts: [process.env.PRIVATE_KEY ?? ""],
+      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
     },
   },
-};
+};`;
 
-export default config;`;
+const HARDHAT_INSTALL = `npm install --save-dev hardhat@2 @nomicfoundation/hardhat-toolbox@5`;
+
+const HARDHAT_SCRIPT = `// scripts/deploy.js
+const { ethers } = require("hardhat");
+
+async function main() {
+  const registry = await ethers.deployContract("ImpactRegistry");
+  await registry.waitForDeployment();
+  console.log("ImpactRegistry:", await registry.getAddress());
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});`;
 
 const FOUNDRY_CONFIG = `# foundry.toml
+[profile.default]
+solc = "0.8.27"
+optimizer = true
+evm_version = "paris"
+
 [rpc_endpoints]
 sintrop = "${RPC}"`;
 
 const FOUNDRY_DEPLOY = `forge create src/ImpactRegistry.sol:ImpactRegistry \\
-  --rpc-url ${RPC} \\
-  --private-key $PRIVATE_KEY`;
+  --rpc-url sintrop \\
+  --private-key $PRIVATE_KEY \\
+  --legacy --broadcast`;
 
 export function DeployGuide({ labels }: Props) {
   const [tool, setTool] = useState<Tool>("hardhat");
@@ -75,7 +100,13 @@ export function DeployGuide({ labels }: Props) {
               <div className="flex flex-col gap-3">
                 <p className="text-ink-soft">{labels.hardhatStep1Desc}</p>
                 <CommandBlock
-                  caption="hardhat.config.ts"
+                  caption="bash"
+                  command={HARDHAT_INSTALL}
+                  copyLabel={labels.copy}
+                  copiedLabel={labels.copied}
+                />
+                <CommandBlock
+                  caption="hardhat.config.js"
                   command={HARDHAT_CONFIG}
                   copyLabel={labels.copy}
                   copiedLabel={labels.copied}
@@ -89,8 +120,14 @@ export function DeployGuide({ labels }: Props) {
               <div className="flex flex-col gap-3">
                 <p className="text-ink-soft">{labels.hardhatStep2Desc}</p>
                 <CommandBlock
+                  caption="scripts/deploy.js"
+                  command={HARDHAT_SCRIPT}
+                  copyLabel={labels.copy}
+                  copiedLabel={labels.copied}
+                />
+                <CommandBlock
                   caption="bash"
-                  command={`npx hardhat run scripts/deploy.ts --network sintrop`}
+                  command={`npx hardhat run scripts/deploy.js --network sintrop`}
                   copyLabel={labels.copy}
                   copiedLabel={labels.copied}
                 />
@@ -136,7 +173,7 @@ export function DeployGuide({ labels }: Props) {
                 <div className="flex flex-col gap-3">
                   <p className="text-ink-soft">{labels.remixStep1Desc}</p>
                   <CommandBlock
-                    caption="wallet — custom network"
+                    caption="wallet, custom network"
                     command={`Network name   ${SINTROP_MAINNET.name}\nRPC URL        ${RPC}\nChain ID       ${CHAIN_ID}\nCurrency       ${SINTROP_MAINNET.currencySymbol}\nExplorer       ${SINTROP_MAINNET.explorerUrl}`}
                     copyLabel={labels.copy}
                     copiedLabel={labels.copied}
@@ -154,7 +191,7 @@ export function DeployGuide({ labels }: Props) {
                 <div className="flex flex-col gap-3">
                   <p className="text-ink-soft">{labels.remixStep3Desc}</p>
                   <CommandBlock
-                    caption="Remix — External Http Provider"
+                    caption="Remix, External Http Provider"
                     command={RPC}
                     copyLabel={labels.copy}
                     copiedLabel={labels.copied}

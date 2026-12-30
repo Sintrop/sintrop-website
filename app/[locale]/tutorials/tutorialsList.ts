@@ -1,13 +1,31 @@
+import { firstSteps } from './content/firstSteps';
+import { runAnRpc } from './content/runAnRpc';
+
 export interface TutorialProps{
     id: string;
     title: string;
     description: string;
-    username: string;
-    repo: string;
-    pathFile: string
+    /** Markdown file of a GitHub repository */
+    username?: string;
+    repo?: string;
+    pathFile?: string;
+    /** Markdown kept in this site */
+    content?: string;
 }
 
 const tutorialsListEN: TutorialProps[] = [
+    {
+        id: 'first-steps',
+        title: 'firstSteps',
+        description: 'descFirstSteps',
+        content: firstSteps.en
+    },
+    {
+        id: 'how-to-run-an-rpc',
+        title: 'howToRunAnRpc',
+        description: 'descHowToRunAnRpc',
+        content: runAnRpc.en
+    },
     {
         id: 'how-to-run-a-sintrop-node',
         title: 'howToRunASintropNode',
@@ -41,14 +59,6 @@ const tutorialsListEN: TutorialProps[] = [
         pathFile: '/tutorials/en/nodes/run-sintrop-with-docker.md'
     },
     {
-        id: 'how-to-run-a-sequoia-node-with-docker',
-        title: 'howToRunASequoiaNodeWithDocker',
-        description: 'descHowToRunASequoiaNodeWithDocker',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/en/nodes/run-sequoia-with-docker.md'
-    },
-    {
         id: 'how-to-mine-sintrop-alone',
         title: 'howToSoloMineSintrop',
         description: 'descHowToSoloMineSintrop',
@@ -59,6 +69,18 @@ const tutorialsListEN: TutorialProps[] = [
 ];
 
 const tutorialsListPT: TutorialProps[] = [
+    {
+        id: 'primeiros-passos',
+        title: 'firstSteps',
+        description: 'descFirstSteps',
+        content: firstSteps.pt
+    },
+    {
+        id: 'como-criar-um-rpc',
+        title: 'howToRunAnRpc',
+        description: 'descHowToRunAnRpc',
+        content: runAnRpc.pt
+    },
     {
         id: 'como-rodar-um-node-na-sintrop',
         title: 'howToRunASintropNode',
@@ -92,14 +114,6 @@ const tutorialsListPT: TutorialProps[] = [
         pathFile: '/tutorials/pt/nodes/como-rodar-node-sintrop-com-docker.md'
     },
     {
-        id: 'como-rodar-sequoia-testnet-com-docker',
-        title: 'howToRunASequoiaNodeWithDocker',
-        description: 'descHowToRunASequoiaNodeWithDocker',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/pt/nodes/como-rodar-sequoia-testnet-com-docker.md'
-    },
-    {
         id: 'como-minerar-solo-sintrop',
         title: 'howToSoloMineSintrop',
         description: 'descHowToSoloMineSintrop',
@@ -114,4 +128,11 @@ export const tutorialsListPerLanguage = {
     pt: tutorialsListPT
 }
 
-export type LanguagesAvailablesForTutorials = keyof typeof tutorialsListPerLanguage
+export type LanguagesAvailablesForTutorials = keyof typeof tutorialsListPerLanguage;
+
+/** Route of a tutorial in the language of the page. The ids change with the language. */
+export function tutorialPath(title: string, locale: string): string {
+    const list = locale === 'pt' ? tutorialsListPT : tutorialsListEN;
+    const tutorial = list.find((item) => item.title === title);
+    return tutorial ? `/tutorials/${tutorial.id}` : '/tutorials';
+}

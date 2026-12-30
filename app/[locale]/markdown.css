@@ -1,6 +1,5 @@
 /* markdown.css */
 .markdown-content {
-  font-family: Arial, sans-serif;
   line-height: 1.6;
 }
 
@@ -71,4 +70,14 @@
   padding: 10px;
   border-radius: 4px;
   overflow-x: auto;
+}
+
+.markdown-content pre {
+  margin: 0 0 1.25em;
+  border: 1px solid #e3e3dc;
+}
+
+.markdown-content pre code {
+  padding: 0;
+  background: none;
 }
