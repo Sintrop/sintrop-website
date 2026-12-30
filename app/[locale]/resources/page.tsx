@@ -11,7 +11,6 @@ import { ReleaseItem } from "./components/ReleaseItem/ReleaseItem";
 import {
   DISCORD_URL,
   GITHUB_ORG_URL,
-  STATUS_URL,
   whitepaperUrl,
 } from "@/lib/links";
 import { FiArrowUpRight } from "react-icons/fi";
@@ -59,7 +58,6 @@ export default async function Resources({ params }: Props) {
   const links = [
     { href: whitepaperUrl(locale), label: t("whitepaper") },
     { href: "https://explorer.sintrop.com", label: t("explorer") },
-    { href: STATUS_URL, label: t("status") },
     { href: GITHUB_ORG_URL, label: t("github") },
     { href: DISCORD_URL, label: t("discord") },
   ];
@@ -139,7 +137,7 @@ function ReleaseGroup({
   fallbackHref,
 }: ReleaseGroupProps) {
   return (
-    <section className="mt-8">
+    <section id={releaseType} className="mt-8 scroll-mt-8">
       <h3 className="text-xl">{title}</h3>
       {releases.length > 0 ? (
         <div className="mt-4 flex flex-col gap-5">

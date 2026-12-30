@@ -5,12 +5,16 @@ import { OG_IMAGE, localizedAlternates, localizedUrl } from "@/lib/metadata";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { Hero } from "./components/Hero";
+import { getReleasesFromGitHub } from "@/src/services/github";
+import { SintropCore } from "./components/SintropCore";
 import { PathChooser } from "./components/PathChooser";
 import { WhyChain } from "./components/WhyChain";
 import { NetworkGlance } from "./components/NetworkGlance";
 import { Ecosystem } from "./components/Ecosystem";
 import { FeaturedRC } from "./components/FeaturedRC";
 import { RenewableEnergy } from "./components/RenewableEnergy";
+
+export const revalidate = 3600;
 
 const i18nNamespaces = ["home"];
 
@@ -42,6 +46,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   const { t, resources } = await initTranslations(locale, i18nNamespaces);
+  const releases = await getReleasesFromGitHub({
+    username: "sintrop",
+    repo: "sintrop-core",
+  });
+  const latestCore = releases.find((release) => !release.prerelease);
 
   return (
     <TranslationsProvider
@@ -56,10 +65,11 @@ export default async function Home({ params }: Props) {
 
       <main>
         <PathChooser t={t} />
-        <WhyChain t={t} />
         <NetworkGlance t={t} />
+        <SintropCore t={t} locale={locale} latest={latestCore} />
         <Ecosystem t={t} />
         <FeaturedRC t={t} />
+        <WhyChain t={t} />
         <RenewableEnergy t={t} />
       </main>
 

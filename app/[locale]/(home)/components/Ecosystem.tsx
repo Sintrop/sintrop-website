@@ -1,21 +1,12 @@
-import Link from "next/link";
 import Image from "next/image";
 import { TType } from "@/types/t";
 import { FiArrowUpRight } from "react-icons/fi";
-import { appsList, AppsName } from "@/components/AppLink/appsList";
+import { appsList } from "@/components/AppLink/appsList";
+import { addressUrl } from "@/lib/network";
 
 interface Props {
   t: TType;
 }
-
-const FEATURED: AppsName[] = [
-  "regenerationCredit",
-  "sintropAppStore",
-  "education",
-  "whitePaperCenter",
-  "globalPlantCatalog",
-  "humansPeaceTreaty",
-];
 
 export function Ecosystem({ t }: Props) {
   return (
@@ -27,43 +18,53 @@ export function Ecosystem({ t }: Props) {
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED.map((name) => {
-            const app = appsList[name];
-            const href = app.linkApp || app.links[0]?.href || "#";
-            const external = href.startsWith("http");
-            return (
-              <Link
-                key={name}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-forest p-2">
-                    <Image
-                      alt=""
-                      src={app.image}
-                      width={40}
-                      height={40}
-                      quality={100}
-                      className="h-full w-full object-contain"
-                    />
-                  </span>
-                  <h3 className="text-lg leading-tight">{t(app.title)}</h3>
-                  <FiArrowUpRight
-                    size={16}
-                    className="ml-auto shrink-0 text-ink-soft transition-transform group-hover:translate-x-0.5"
+          {appsList.map((app) => (
+            <div
+              key={app.name}
+              className="flex flex-col rounded-2xl border border-line bg-surface p-5"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-forest">
+                  <Image
+                    alt=""
+                    src={app.image}
+                    width={48}
+                    height={48}
+                    unoptimized={app.image.endsWith(".svg")}
+                    className="h-full w-full object-contain"
                   />
-                </div>
-                <p className="mt-3 text-sm text-ink-soft">
-                  {t(app.shortDescription)}
-                </p>
-              </Link>
-            );
-          })}
+                </span>
+                <h3 className="text-lg leading-tight">{app.name}</h3>
+              </div>
+              <p className="mt-3 text-sm text-ink-soft">{t(app.description)}</p>
+              <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5">
+                {app.website && (
+                  <AppLink href={app.website} label={t("appWebsite")} />
+                )}
+                <AppLink
+                  href={addressUrl(app.contract)}
+                  label={t("appContract")}
+                />
+                <AppLink href={app.code} label={t("appCode")} />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function AppLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1 text-sm font-semibold text-brand-deep hover:underline"
+    >
+      {label}
+      <FiArrowUpRight size={14} />
+    </a>
   );
 }

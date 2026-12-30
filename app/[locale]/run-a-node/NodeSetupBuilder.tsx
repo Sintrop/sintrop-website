@@ -2,18 +2,14 @@
 
 import { useState } from "react";
 import { CommandBlock } from "@/components/Copy/CommandBlock";
-import { SINTROP_MAINNET, SINTROP_TESTNET, CLIENT_RELEASES } from "@/lib/network";
+import { SINTROP_MAINNET, CLIENT_RELEASES } from "@/lib/network";
 import { FiArrowUpRight } from "react-icons/fi";
 
-type NetworkChoice = "mainnet" | "testnet";
 type MethodChoice = "docker" | "binary";
 
 export interface BuilderLabels {
   builderTitle: string;
   builderLead: string;
-  builderNetwork: string;
-  builderNetworkMainnet: string;
-  builderNetworkTestnet: string;
   builderMethod: string;
   builderMethodDocker: string;
   builderMethodBinary: string;
@@ -48,41 +44,19 @@ interface Props {
 const WALLET_PLACEHOLDER = "0xYourWalletAddress";
 
 export function NodeSetupBuilder({ labels }: Props) {
-  const [network, setNetwork] = useState<NetworkChoice>("mainnet");
   const [method, setMethod] = useState<MethodChoice>("docker");
   const [wallet, setWallet] = useState("");
-
-  const cfg =
-    network === "mainnet"
-      ? {
-          identity: SINTROP_MAINNET.name,
-          datadir: "./sintrop_node",
-          flag: "--sintrop",
-          networkId: SINTROP_MAINNET.chainId,
-          p2pPort: SINTROP_MAINNET.p2pPort,
-          httpPort: SINTROP_MAINNET.httpPort,
-          image: "go_sintrop",
-          volume: "/go-sintrop/sintrop_node",
-          hostDir: "~/sintrop_node",
-        }
-      : {
-          identity: SINTROP_TESTNET.name,
-          datadir: "./sequoia_node",
-          flag: "--sequoia",
-          networkId: SINTROP_TESTNET.chainId,
-          p2pPort: SINTROP_TESTNET.p2pPort,
-          httpPort: SINTROP_TESTNET.httpPort,
-          image: "sin_geth",
-          volume: "/go-sintrop/sequoia_node",
-          hostDir: "~/sequoia_node",
-        };
 
   const etherbase = wallet.trim() || WALLET_PLACEHOLDER;
   const walletLooksOff =
     wallet.trim().length > 0 && !/^0x[0-9a-fA-F]{40}$/.test(wallet.trim());
 
-  const gethCommand = (prefix: string, extraFlags = "") =>
-    `${prefix}geth --identity ${cfg.identity} --datadir ${cfg.datadir} ${cfg.flag} --syncmode "full" --networkid ${cfg.networkId} --cache=1024 --port ${cfg.p2pPort}${extraFlags} --http.vhosts=* --http.addr "0.0.0.0" --http.port ${cfg.httpPort} --http=true --miner.threads=1 --miner.etherbase=${etherbase} console`;
+  const { p2pPort, httpPort } = SINTROP_MAINNET;
+
+  // The RPC is open to this machine only. In Docker it listens on every interface of the
+  // container, and the port is published on 127.0.0.1.
+  const gethCommand = (prefix: string, httpAddr: string) =>
+    `${prefix}geth --identity Sintrop --datadir ./sintrop_node --sintrop --syncmode "full" --cache=1024 --port ${p2pPort} --http --http.addr ${httpAddr} --http.port ${httpPort} --http.api eth,net,web3 --miner.threads=1 --miner.etherbase=${etherbase} console`;
 
   const buildSteps = (): { title: string; body: React.ReactNode }[] => {
     const list: {
@@ -113,7 +87,7 @@ export function NodeSetupBuilder({ labels }: Props) {
               caption="bash"
               copyLabel={labels.copy}
               copiedLabel={labels.copied}
-              command={`git clone https://github.com/sintrop/go-sintrop.git\ncd go-sintrop\ndocker build -t ${cfg.image} .`}
+              command={`git clone https://github.com/sintrop/go-sintrop.git\ncd go-sintrop\ndocker build -t go_sintrop .`}
             />
           </div>
         ) : (
@@ -143,14 +117,14 @@ export function NodeSetupBuilder({ labels }: Props) {
               caption="bash"
               copyLabel={labels.copy}
               copiedLabel={labels.copied}
-              command={`docker run -p ${cfg.p2pPort}:${cfg.p2pPort} -p ${cfg.httpPort}:${cfg.httpPort} -it -v ${cfg.hostDir}:${cfg.volume} ${cfg.image}`}
+              command={`docker run -p ${p2pPort}:${p2pPort} -p ${p2pPort}:${p2pPort}/udp -p 127.0.0.1:${httpPort}:${httpPort} -it -v ~/sintrop_node:/go-sintrop/sintrop_node go_sintrop`}
             />
             <p className="text-ink-soft">{labels.stepStartDockerGeth}</p>
             <CommandBlock
               caption="container shell"
               copyLabel={labels.copy}
               copiedLabel={labels.copied}
-              command={gethCommand("", " --authrpc.addr localhost --authrpc.port 8551")}
+              command={gethCommand("", "0.0.0.0")}
             />
           </div>
         ) : (
@@ -160,7 +134,7 @@ export function NodeSetupBuilder({ labels }: Props) {
               caption="bash"
               copyLabel={labels.copy}
               copiedLabel={labels.copied}
-              command={gethCommand("./")}
+              command={gethCommand("./", "127.0.0.1")}
             />
           </div>
         ),
@@ -211,15 +185,6 @@ export function NodeSetupBuilder({ labels }: Props) {
       <p className="mt-2 text-ink-soft">{labels.builderLead}</p>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <Choice
-          legend={labels.builderNetwork}
-          options={[
-            { value: "mainnet", label: labels.builderNetworkMainnet },
-            { value: "testnet", label: labels.builderNetworkTestnet },
-          ]}
-          value={network}
-          onChange={(v) => setNetwork(v as NetworkChoice)}
-        />
         <Choice
           legend={labels.builderMethod}
           options={[

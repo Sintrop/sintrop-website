@@ -12,8 +12,6 @@ import { FiArrowUpRight } from "react-icons/fi";
 
 const i18nNamespaces = ["network"];
 
-const STATUS_URL = "http://status.sintrop.com:3000";
-
 type Props = {
   params: Promise<{ locale: string }>;
 };
@@ -45,7 +43,6 @@ export default async function Network({ params }: Props) {
 
   const links = [
     { href: SINTROP_MAINNET.explorerUrl, label: t("linkExplorer"), external: true },
-    { href: STATUS_URL, label: t("linkStatus"), external: true },
     { href: "/run-a-node", label: t("linkRunNode") },
     { href: "/build", label: t("linkBuild") },
   ];

@@ -3,7 +3,7 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import { getContentMDFromGitHub } from "@/src/services/github";
+import { getTutorialHtml } from "../../getTutorialHtml";
 import { TutorialProps } from "../../tutorialsList";
 import { TType } from "@/types/t";
 import Link from "next/link";
@@ -15,11 +15,7 @@ interface Props {
 }
 
 export async function TutorialItem({ item, t, index }: Props) {
-  const htmlContent = await getContentMDFromGitHub({
-    pathFile: item?.pathFile,
-    repo: item?.repo,
-    username: item?.username,
-  });
+  const htmlContent = await getTutorialHtml(item);
 
   return (
     <AccordionItem

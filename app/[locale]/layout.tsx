@@ -9,7 +9,7 @@ import "./markdown.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Sintrop — Impact Blockchain",
+  title: "Sintrop, Impact Blockchain",
   applicationName: "Sintrop",
   robots: { index: true, follow: true },
 };
