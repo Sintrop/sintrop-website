@@ -22,7 +22,7 @@
   "seo-description": "Como os aplicativos de computador Regeneration Credit e Sintrop Core tratam as suas informações.",
   "privacy": {
     "title": "Política de privacidade: Regeneration Credit e Sintrop Core",
-    "updated": "Última atualização: 10 de dezembro de 2026",
+    "updated": "Última atualização: 30 de dezembro de 2026",
     "intro": "Esta política vale para os aplicativos de computador Regeneration Credit e Sintrop Core, para Windows, macOS e Linux, desenvolvidos pela equipe Sintrop e publicados por André Ravagnani.",
     "summaryTitle": "Resumo",
     "summary": "Os aplicativos não coletam dados pessoais. Não há conta, cadastro em servidor, cookies de rastreamento, publicidade nem ferramentas de análise ou telemetria. As configurações ficam apenas no seu computador. O que você decide publicar vai para a blockchain e para o IPFS, que são redes públicas.",
@@ -32,7 +32,7 @@
     "localContracts": "no Sintrop Core, a lista de contratos que você publicou pelo aplicativo.",
     "localNote": "Esses dados não são enviados a ninguém e são apagados quando você desinstala o aplicativo ou limpa os dados dele.",
     "walletTitle": "Carteira",
-    "wallet": "Os aplicativos não guardam chaves privadas nem frases de recuperação. A conexão é feita com a carteira MetaMask pelo celular, lendo um QR code. Essa comunicação passa pelos servidores da MetaMask (Consensys), sob a política de privacidade dela. Os aplicativos recebem apenas o endereço público da sua carteira, e cada transação precisa ser aprovada por você na carteira.",
+    "wallet": "Os aplicativos não guardam chaves privadas nem frases de recuperação. A conexão pode ser feita com a carteira MetaMask pelo celular, lendo um QR code, e essa comunicação passa pelos servidores da MetaMask (Consensys), sob a política de privacidade dela. Também pode ser feita com uma carteira física OneKey, por USB ou Bluetooth, direto com o aparelho e sem passar por servidores. Os aplicativos recebem apenas o endereço público da sua carteira, e cada transação precisa ser aprovada por você na carteira.",
     "publicTitle": "Dados públicos na blockchain e no IPFS",
     "publicIntro": "Os aplicativos funcionam sobre a Sintrop Impact Blockchain, uma rede pública. Tudo o que é registrado nela pode ser visto por qualquer pessoa e não pode ser apagado, por exemplo:",
     "publicAddress": "o endereço da carteira e as transações;",

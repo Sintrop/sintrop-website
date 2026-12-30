@@ -22,7 +22,7 @@
   "seo-description": "How the Regeneration Credit and Sintrop Core desktop apps handle your information.",
   "privacy": {
     "title": "Privacy policy: Regeneration Credit and Sintrop Core",
-    "updated": "Last updated: December 10, 2026",
+    "updated": "Last updated: December 30, 2026",
     "intro": "This policy applies to the Regeneration Credit and Sintrop Core desktop apps, for Windows, macOS and Linux, developed by the Sintrop team and published by André Ravagnani.",
     "summaryTitle": "Summary",
     "summary": "The apps do not collect personal data. There is no account, no server registration, no tracking cookies, no advertising and no analytics or telemetry tools. Settings stay on your computer only. What you choose to publish goes to the blockchain and to IPFS, which are public networks.",
@@ -32,7 +32,7 @@
     "localContracts": "in Sintrop Core, the list of contracts you published through the app.",
     "localNote": "This data is not sent to anyone and is deleted when you uninstall the app or clear its data.",
     "walletTitle": "Wallet",
-    "wallet": "The apps do not store private keys or recovery phrases. The connection is made with the MetaMask wallet on your phone, by scanning a QR code. This communication goes through MetaMask (Consensys) servers, under its privacy policy. The apps only receive your wallet's public address, and every transaction must be approved by you in the wallet.",
+    "wallet": "The apps do not store private keys or recovery phrases. The connection can be made with the MetaMask wallet on your phone, by scanning a QR code, and this communication goes through MetaMask (Consensys) servers, under its privacy policy. It can also be made with a OneKey hardware wallet, by USB or Bluetooth, straight to the device and without going through any server. The apps only receive your wallet's public address, and every transaction must be approved by you in the wallet.",
     "publicTitle": "Public data on the blockchain and on IPFS",
     "publicIntro": "The apps run on the Sintrop Impact Blockchain, a public network. Everything recorded on it can be seen by anyone and cannot be deleted, for example:",
     "publicAddress": "the wallet address and transactions;",
