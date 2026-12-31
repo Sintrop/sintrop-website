@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { Footer } from '@/components/Footer/Footer';
 
 const i18nNamespaces = ['privacy-policy'];
+const CONTACT_URL = 'https://github.com/Sintrop/regeneration-credit-mobile/issues';
 
 type Props = {
     params: Promise<{ locale: string }>
@@ -75,9 +76,7 @@ export default async function PrivacyPolicy({ params }: Props) {
                 <p className="text-black mt-1 ml-7">{t('desc4.1.c')}</p>
                 <p className="text-black mt-1 ml-7">{t('desc4.1.d')}</p>
                 <p className="text-black mt-1 ml-7">{t('desc4.1.e')}</p>
-                <p className="text-black mt-1 ml-7">{t('desc4.1.f')}</p>
                 <p className="text-black mt-1 ml-7">{t('desc4.1.g')}</p>
-                <p className="text-black mt-1 ml-7">{t('desc4.1.h')}</p>
                 <p className="text-black mt-1">{t('desc4.1.1')}</p>
 
                 <h3 className="font-bold text-black mt-10">{t('title5')}</h3>
@@ -98,7 +97,6 @@ export default async function PrivacyPolicy({ params }: Props) {
                 <p className="text-black mt-1">{t('desc7.2')}</p>
                 <p className="text-black mt-1 ml-7">{t('desc7.2.a')}</p>
                 <p className="text-black mt-1 ml-7">{t('desc7.2.b')}</p>
-                <p className="text-black mt-1 ml-7">{t('desc7.2.c')}</p>
                 <p className="text-black mt-1">{t('desc7.3')}</p>
 
                 <h3 className="font-bold text-black mt-10">{t('title8')}</h3>
@@ -120,7 +118,6 @@ export default async function PrivacyPolicy({ params }: Props) {
                 <p className="text-black mt-1">{t('desc10.2')}</p>
                 <p className="text-black mt-1">{t('desc10.3')}</p>
                 <p className="text-black mt-1 ml-7">{t('desc10.3.a')}</p>
-                <p className="text-black mt-1 ml-7">{t('desc10.3.b')}</p>
 
                 <h3 className="font-bold text-black mt-10">{t('title11')}</h3>
                 <p className="text-black mt-1">{t('desc11.1')}</p>
@@ -128,6 +125,7 @@ export default async function PrivacyPolicy({ params }: Props) {
 
                 <h3 className="font-bold text-black mt-10">{t('title12')}</h3>
                 <p className="text-black mt-1">{t('desc12.1')}</p>
+                <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="underline text-blue-500">{t('contactChannel')}</a>
 
                 <h3 className="font-bold text-black mt-10">{t('title13')}</h3>
                 <p className="text-black mt-1">{t('desc13.1')}</p>
