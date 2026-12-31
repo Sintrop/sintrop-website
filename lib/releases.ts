@@ -17,7 +17,7 @@ const ASSET_NAMES: Record<ReleaseType, Partial<Record<SystemNames, string>>> = {
     macosIntel: "go-sintrop-alltools-osx-amd64",
     macos: "go-sintrop-alltools-osx-v",
   },
-  "sintrop-core": { windows: ".exe", linux: ".snap", macos: ".dmg" },
+  "sintrop-core": { windows: ".exe", linux: ".deb", macos: ".dmg" },
 };
 
 export function findAsset(
