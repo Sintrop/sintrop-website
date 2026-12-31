@@ -1,50 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { CommandBlock } from "@/components/Copy/CommandBlock";
 import { SINTROP_MAINNET, CLIENT_RELEASES } from "@/lib/network";
-import { FiArrowUpRight } from "react-icons/fi";
+import { BuilderLabels } from "./builderLabels";
+import { NodeFile, NodeSystem } from "@/lib/releases";
+import { FiDownload } from "react-icons/fi";
 
 type MethodChoice = "docker" | "binary";
 
-export interface BuilderLabels {
-  builderTitle: string;
-  builderLead: string;
-  builderMethod: string;
-  builderMethodDocker: string;
-  builderMethodBinary: string;
-  builderWallet: string;
-  builderWalletHint: string;
-  builderWalletInvalid: string;
-  stepPrereqTitle: string;
-  stepPrereqDocker: string;
-  stepPrereqBinary: string;
-  stepGetTitle: string;
-  stepGetBinary: string;
-  stepGetDockerClone: string;
-  stepGetReleasesCta: string;
-  stepStartTitle: string;
-  stepStartBinaryDesc: string;
-  stepStartDockerDesc: string;
-  stepStartDockerGeth: string;
-  stepMineTitle: string;
-  stepMineDesc: string;
-  stepMineGpu: string;
-  stepVerifyTitle: string;
-  stepVerifyDesc: string;
-  stepStopNote: string;
-  copy: string;
-  copied: string;
-}
-
 interface Props {
   labels: BuilderLabels;
+  files: Record<NodeSystem, NodeFile>;
+}
+
+interface Step {
+  title: string;
+  body: ReactNode;
 }
 
 const WALLET_PLACEHOLDER = "0xYourWalletAddress";
 
-export function NodeSetupBuilder({ labels }: Props) {
-  const [method, setMethod] = useState<MethodChoice>("docker");
+export function NodeSetupBuilder({ labels, files }: Props) {
+  const [method, setMethod] = useState<MethodChoice>("binary");
+  const [system, setSystem] = useState<NodeSystem>("windows");
   const [wallet, setWallet] = useState("");
 
   const etherbase = wallet.trim() || WALLET_PLACEHOLDER;
@@ -55,145 +34,172 @@ export function NodeSetupBuilder({ labels }: Props) {
 
   // The RPC is open to this machine only. In Docker it listens on every interface of the
   // container, and the port is published on 127.0.0.1.
-  const gethCommand = (prefix: string, httpAddr: string) =>
-    `${prefix}geth --identity Sintrop --datadir ./sintrop_node --sintrop --syncmode "full" --cache=1024 --port ${p2pPort} --http --http.addr ${httpAddr} --http.port ${httpPort} --http.api eth,net,web3 --miner.threads=1 --miner.etherbase=${etherbase} console`;
+  const gethCommand = (binary: string, httpAddr: string) =>
+    `${binary} --identity Sintrop --datadir ./sintrop_node --sintrop --syncmode "full" --cache=1024 --port ${p2pPort} --http --http.addr ${httpAddr} --http.port ${httpPort} --http.api eth,net,web3 --miner.threads=1 --miner.etherbase=${etherbase} console`;
 
-  const buildSteps = (): { title: string; body: React.ReactNode }[] => {
-    const list: {
-      title: string;
-      body: React.ReactNode;
-    }[] = [];
+  const file = files[system];
+  const isMac = system === "macosArm" || system === "macosIntel";
+  const unknownSource = {
+    windows: labels.unknownWindows,
+    linux: labels.unknownLinux,
+    macosArm: labels.unknownMacos,
+    macosIntel: labels.unknownMacos,
+  }[system];
 
-    // 1. Prerequisites
-    list.push({
-      title: labels.stepPrereqTitle,
-      body: (
-        <p className="text-ink-soft">
-          {method === "docker"
-            ? labels.stepPrereqDocker
-            : labels.stepPrereqBinary}
-        </p>
-      ),
-    });
+  const command = (code: string, caption = "bash") => (
+    <CommandBlock
+      caption={caption}
+      copyLabel={labels.copy}
+      copiedLabel={labels.copied}
+      command={code}
+    />
+  );
 
-    // 2. Get the client
-    list.push({
+  const binarySteps: Step[] = [
+    {
       title: labels.stepGetTitle,
+      body: (
+        <>
+          <p className="break-words text-ink-soft">
+            {labels.stepGetBinary} <strong>{file.name}</strong>.
+          </p>
+          <a
+            href={file.url ?? CLIENT_RELEASES}
+            className="inline-flex h-11 items-center gap-2 self-start rounded-full bg-brand-forest px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            <FiDownload size={15} />
+            {labels.stepGetDownload}
+          </a>
+          <div className="rounded-xl border border-line bg-page p-4 text-sm text-ink-soft">
+            <p className="font-semibold text-ink">{labels.unknownTitle}</p>
+            <p className="mt-1">{labels.unknownText}</p>
+            <p className="mt-1">{unknownSource}</p>
+          </div>
+        </>
+      ),
+    },
+    {
+      title: labels.stepExtractTitle,
       body:
-        method === "docker" ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-ink-soft">{labels.stepGetDockerClone}</p>
-            <CommandBlock
-              caption="bash"
-              copyLabel={labels.copy}
-              copiedLabel={labels.copied}
-              command={`git clone https://github.com/sintrop/go-sintrop.git\ncd go-sintrop\ndocker build -t go_sintrop .`}
-            />
-          </div>
+        system === "windows" ? (
+          <p className="text-ink-soft">{labels.extractWindows}</p>
         ) : (
-          <div className="flex flex-col gap-3">
-            <p className="text-ink-soft">{labels.stepGetBinary}</p>
-            <a
-              href={CLIENT_RELEASES}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-brand-deep hover:underline"
-            >
-              {labels.stepGetReleasesCta}
-              <FiArrowUpRight size={15} />
-            </a>
-          </div>
+          <>
+            <p className="text-ink-soft">
+              {isMac ? labels.extractMacos : labels.extractLinux}
+            </p>
+            {command(
+              [
+                "cd ~/Downloads",
+                `unzip ${file.name} -d go-sintrop`,
+                "cd go-sintrop",
+                ...(isMac ? ["xattr -d com.apple.quarantine geth"] : []),
+              ].join("\n")
+            )}
+          </>
         ),
-    });
-
-    // 3. Start the node
-    list.push({
+    },
+    {
       title: labels.stepStartTitle,
-      body:
-        method === "docker" ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-ink-soft">{labels.stepStartDockerDesc}</p>
-            <CommandBlock
-              caption="bash"
-              copyLabel={labels.copy}
-              copiedLabel={labels.copied}
-              command={`docker run -p ${p2pPort}:${p2pPort} -p ${p2pPort}:${p2pPort}/udp -p 127.0.0.1:${httpPort}:${httpPort} -it -v ~/sintrop_node:/go-sintrop/sintrop_node go_sintrop`}
-            />
-            <p className="text-ink-soft">{labels.stepStartDockerGeth}</p>
-            <CommandBlock
-              caption="container shell"
-              copyLabel={labels.copy}
-              copiedLabel={labels.copied}
-              command={gethCommand("", "0.0.0.0")}
-            />
-          </div>
-        ) : (
-          <div className="flex flex-col gap-3">
-            <p className="text-ink-soft">{labels.stepStartBinaryDesc}</p>
-            <CommandBlock
-              caption="bash"
-              copyLabel={labels.copy}
-              copiedLabel={labels.copied}
-              command={gethCommand("./", "127.0.0.1")}
-            />
-          </div>
-        ),
-    });
+      body: (
+        <>
+          <p className="text-ink-soft">
+            {system === "windows" ? labels.runWindows : labels.runTerminal}
+          </p>
+          {system === "windows"
+            ? command(gethCommand(".\\geth.exe", "127.0.0.1"), "powershell")
+            : command(gethCommand("./geth", "127.0.0.1"))}
+        </>
+      ),
+    },
+  ];
 
-    // 4. Mining
-    list.push({
+  const dockerSteps: Step[] = [
+    {
+      title: labels.stepPrereqTitle,
+      body: <p className="text-ink-soft">{labels.stepPrereqDocker}</p>,
+    },
+    {
+      title: labels.stepGetTitle,
+      body: (
+        <>
+          <p className="text-ink-soft">{labels.stepGetDockerClone}</p>
+          {command(
+            `git clone https://github.com/sintrop/go-sintrop.git\ncd go-sintrop\ndocker build -t go_sintrop .`
+          )}
+        </>
+      ),
+    },
+    {
+      title: labels.stepStartTitle,
+      body: (
+        <>
+          <p className="text-ink-soft">{labels.stepStartDockerDesc}</p>
+          {command(
+            `docker run -p ${p2pPort}:${p2pPort} -p ${p2pPort}:${p2pPort}/udp -p 127.0.0.1:${httpPort}:${httpPort} -it -v ~/sintrop_node:/go-sintrop/sintrop_node go_sintrop`
+          )}
+          <p className="text-ink-soft">{labels.stepStartDockerGeth}</p>
+          {command(gethCommand("geth", "0.0.0.0"), "container shell")}
+        </>
+      ),
+    },
+  ];
+
+  const steps: Step[] = [
+    ...(method === "docker" ? dockerSteps : binarySteps),
+    {
+      title: labels.stepSyncTitle,
+      body: (
+        <>
+          <p className="text-ink-soft">{labels.stepSyncDesc}</p>
+          {command(
+            `net.peerCount\neth.syncing\neth.blockNumber`,
+            "geth console"
+          )}
+        </>
+      ),
+    },
+    {
       title: labels.stepMineTitle,
       body: (
-        <div className="flex flex-col gap-3">
+        <>
           <p className="text-ink-soft">{labels.stepMineDesc}</p>
-          <CommandBlock
-            caption="geth console"
-            copyLabel={labels.copy}
-            copiedLabel={labels.copied}
-            command={`miner.start()\n// miner.stop()`}
-          />
+          {command(`miner.start()\n// miner.stop()`, "geth console")}
           <p className="text-sm text-ink-soft">{labels.stepMineGpu}</p>
-        </div>
-      ),
-    });
-
-    // 5. Verify
-    list.push({
-      title: labels.stepVerifyTitle,
-      body: (
-        <div className="flex flex-col gap-3">
-          <p className="text-ink-soft">{labels.stepVerifyDesc}</p>
-          <CommandBlock
-            caption="geth console"
-            copyLabel={labels.copy}
-            copiedLabel={labels.copied}
-            command={`net.peerCount\neth.syncing\neth.blockNumber`}
-          />
           <p className="text-sm text-ink-soft">{labels.stepStopNote}</p>
-        </div>
+        </>
       ),
-    });
-
-    return list;
-  };
-
-  const steps = buildSteps();
+    },
+  ];
 
   return (
     <div className="rounded-3xl border border-line bg-surface p-6 lg:p-10">
       <h2 className="text-2xl md:text-3xl">{labels.builderTitle}</h2>
       <p className="mt-2 text-ink-soft">{labels.builderLead}</p>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className="mt-8 flex flex-col gap-6">
         <Choice
           legend={labels.builderMethod}
           options={[
-            { value: "docker", label: labels.builderMethodDocker },
             { value: "binary", label: labels.builderMethodBinary },
+            { value: "docker", label: labels.builderMethodDocker },
           ]}
           value={method}
           onChange={(v) => setMethod(v as MethodChoice)}
         />
+        {method === "binary" && (
+          <Choice
+            legend={labels.builderSystem}
+            options={[
+              { value: "windows", label: labels.systemWindows },
+              { value: "linux", label: labels.systemLinux },
+              { value: "macosArm", label: labels.systemMacosArm },
+              { value: "macosIntel", label: labels.systemMacosIntel },
+            ]}
+            value={system}
+            onChange={(v) => setSystem(v as NodeSystem)}
+          />
+        )}
       </div>
 
       <div className="mt-6">
@@ -227,7 +233,7 @@ export function NodeSetupBuilder({ labels }: Props) {
             </span>
             <div className="min-w-0 flex-1">
               <h3 className="text-lg">{step.title}</h3>
-              <div className="mt-2">{step.body}</div>
+              <div className="mt-2 flex flex-col gap-3">{step.body}</div>
             </div>
           </li>
         ))}
@@ -247,7 +253,7 @@ function Choice({ legend, options, value, onChange }: ChoiceProps) {
   return (
     <fieldset>
       <legend className="text-sm font-medium text-ink">{legend}</legend>
-      <div className="mt-2 flex gap-2">
+      <div className="mt-2 grid grid-cols-2 gap-2 md:flex">
         {options.map((option) => {
           const active = option.value === value;
           return (

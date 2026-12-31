@@ -20,8 +20,8 @@
 .markdown-content h3{
   color: #333;
   font-weight: 600;
-  font-size: medium;
-  margin-top: 20px;
+  font-size: large;
+  margin: 28px 0 6px;
 }
 
 .markdown-content h4,
@@ -39,7 +39,7 @@
 
 .markdown-content ul,
 .markdown-content ol {
-  margin-left: 1.5em;
+  margin: 0 0 1em 1.5em;
   list-style-type: disc;
 }
 
