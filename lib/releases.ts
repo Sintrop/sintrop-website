@@ -31,3 +31,42 @@ export function findAsset(
       !!name && item.name.includes(name) && !/sha256|blockmap/.test(item.name)
   );
 }
+
+export const NODE_SYSTEMS = [
+  "windows",
+  "linux",
+  "macosArm",
+  "macosIntel",
+] as const;
+export type NodeSystem = (typeof NODE_SYSTEMS)[number];
+
+/** Release files with geth alone, the one a node needs. */
+const NODE_ASSET_PREFIX: Record<NodeSystem, string> = {
+  windows: "go-sintrop-win64-",
+  linux: "go-sintrop-linux-",
+  macosArm: "go-sintrop-osx-arm64-",
+  macosIntel: "go-sintrop-osx-amd64-",
+};
+
+export interface NodeFile {
+  name: string;
+  url?: string;
+}
+
+/** File of each system in a release; without the release, only the pattern of the name. */
+export function nodeFiles(
+  release: ReleaseProps | undefined
+): Record<NodeSystem, NodeFile> {
+  return Object.fromEntries(
+    NODE_SYSTEMS.map((system) => {
+      const prefix = NODE_ASSET_PREFIX[system];
+      const asset = release?.assets.find(
+        (item) => item.name.startsWith(prefix) && item.name.endsWith(".zip")
+      );
+      return [
+        system,
+        { name: asset?.name ?? `${prefix}*.zip`, url: asset?.browser_download_url },
+      ];
+    })
+  ) as Record<NodeSystem, NodeFile>;
+}

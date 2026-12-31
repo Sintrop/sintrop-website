@@ -1,4 +1,7 @@
+import { docker } from './content/docker';
 import { firstSteps } from './content/firstSteps';
+import { mine } from './content/mine';
+import { runNode } from './content/runNode';
 import { runAnRpc } from './content/runAnRpc';
 
 export interface TutorialProps{
@@ -21,18 +24,28 @@ const tutorialsListEN: TutorialProps[] = [
         content: firstSteps.en
     },
     {
+        id: 'how-to-run-a-sintrop-node',
+        title: 'howToRunASintropNode',
+        description: 'descHowToRunASintropNode',
+        content: runNode.en
+    },
+    {
+        id: 'how-to-mine-sintrop-alone',
+        title: 'howToSoloMineSintrop',
+        description: 'descHowToSoloMineSintrop',
+        content: mine.en
+    },
+    {
         id: 'how-to-run-an-rpc',
         title: 'howToRunAnRpc',
         description: 'descHowToRunAnRpc',
         content: runAnRpc.en
     },
     {
-        id: 'how-to-run-a-sintrop-node',
-        title: 'howToRunASintropNode',
-        description: 'descHowToRunASintropNode',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/en/nodes/how-to-run-sintrop.md'
+        id: 'how-to-run-a-sintrop-node-with-docker',
+        title: 'howToRunASintropNodeWithDocker',
+        description: 'descHowToRunASintropNodeWithDocker',
+        content: docker.en
     },
     {
         id: 'how-to-run-a-bootnode',
@@ -50,22 +63,6 @@ const tutorialsListEN: TutorialProps[] = [
         repo: 'go-sintrop',
         pathFile: '/tutorials/en/nodes/operation-and-commands.md'
     },
-    {
-        id: 'how-to-run-a-sintrop-node-with-docker',
-        title: 'howToRunASintropNodeWithDocker',
-        description: 'descHowToRunASintropNodeWithDocker',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/en/nodes/run-sintrop-with-docker.md'
-    },
-    {
-        id: 'how-to-mine-sintrop-alone',
-        title: 'howToSoloMineSintrop',
-        description: 'descHowToSoloMineSintrop',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/en/mining/how-to-solo-mine-Sintrop.md'
-    },
 ];
 
 const tutorialsListPT: TutorialProps[] = [
@@ -76,18 +73,28 @@ const tutorialsListPT: TutorialProps[] = [
         content: firstSteps.pt
     },
     {
+        id: 'como-rodar-um-node-na-sintrop',
+        title: 'howToRunASintropNode',
+        description: 'descHowToRunASintropNode',
+        content: runNode.pt
+    },
+    {
+        id: 'como-minerar-solo-sintrop',
+        title: 'howToSoloMineSintrop',
+        description: 'descHowToSoloMineSintrop',
+        content: mine.pt
+    },
+    {
         id: 'como-criar-um-rpc',
         title: 'howToRunAnRpc',
         description: 'descHowToRunAnRpc',
         content: runAnRpc.pt
     },
     {
-        id: 'como-rodar-um-node-na-sintrop',
-        title: 'howToRunASintropNode',
-        description: 'descHowToRunASintropNode',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/pt/nodes/como-rodar-um-node-na-sintrop.md'
+        id: 'como-rodar-um-node-da-sintrop-com-docker',
+        title: 'howToRunASintropNodeWithDocker',
+        description: 'descHowToRunASintropNodeWithDocker',
+        content: docker.pt
     },
     {
         id: 'como-rodar-um-bootnode-na-sintrop',
@@ -104,22 +111,6 @@ const tutorialsListPT: TutorialProps[] = [
         username: 'sintrop',
         repo: 'go-sintrop',
         pathFile: '/tutorials/pt/nodes/comandos-e-operacoes.md'
-    },
-    {
-        id: 'como-rodar-um-node-da-sintrop-com-docker',
-        title: 'howToRunASintropNodeWithDocker',
-        description: 'descHowToRunASintropNodeWithDocker',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/pt/nodes/como-rodar-node-sintrop-com-docker.md'
-    },
-    {
-        id: 'como-minerar-solo-sintrop',
-        title: 'howToSoloMineSintrop',
-        description: 'descHowToSoloMineSintrop',
-        username: 'sintrop',
-        repo: 'go-sintrop',
-        pathFile: '/tutorials/pt/mining/como-minerar-solo-Sintrop.md'
     },
 ];
 

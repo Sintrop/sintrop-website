@@ -6,11 +6,16 @@ import { OG_IMAGE, localizedAlternates, localizedUrl } from "@/lib/metadata";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { CommandBlock } from "@/components/Copy/CommandBlock";
-import { NodeSetupBuilder, BuilderLabels } from "./NodeSetupBuilder";
+import { getReleasesFromGitHub } from "@/src/services/github";
+import { nodeFiles } from "@/lib/releases";
+import { NodeSetupBuilder } from "./NodeSetupBuilder";
+import { BUILDER_LABELS, BuilderLabels } from "./builderLabels";
 import { CLIENT_REPO, SINTROP_MAINNET } from "@/lib/network";
 import { tutorialPath } from "../tutorials/tutorialsList";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { ShieldCheck, Coins, SlidersHorizontal, Leaf } from "lucide-react";
+
+export const revalidate = 3600;
 
 const i18nNamespaces = ["run-a-node"];
 
@@ -44,38 +49,14 @@ export default async function RunANode({ params }: Props) {
   const { t, resources } = await initTranslations(locale, i18nNamespaces);
 
   const builderLabels = Object.fromEntries(
-    (
-      [
-        "builderTitle",
-        "builderLead",
-        "builderMethod",
-        "builderMethodDocker",
-        "builderMethodBinary",
-        "builderWallet",
-        "builderWalletHint",
-        "builderWalletInvalid",
-        "stepPrereqTitle",
-        "stepPrereqDocker",
-        "stepPrereqBinary",
-        "stepGetTitle",
-        "stepGetBinary",
-        "stepGetDockerClone",
-        "stepGetReleasesCta",
-        "stepStartTitle",
-        "stepStartBinaryDesc",
-        "stepStartDockerDesc",
-        "stepStartDockerGeth",
-        "stepMineTitle",
-        "stepMineDesc",
-        "stepMineGpu",
-        "stepVerifyTitle",
-        "stepVerifyDesc",
-        "stepStopNote",
-        "copy",
-        "copied",
-      ] as const
-    ).map((key) => [key, t(key)])
-  ) as unknown as BuilderLabels;
+    BUILDER_LABELS.map((key) => [key, t(key)])
+  ) as BuilderLabels;
+
+  const releases = await getReleasesFromGitHub({
+    username: "sintrop",
+    repo: "go-sintrop",
+  });
+  const files = nodeFiles(releases.find((release) => !release.prerelease));
 
   const why = [
     { icon: ShieldCheck, title: t("why1Title"), desc: t("why1Desc") },
@@ -180,7 +161,7 @@ export default async function RunANode({ params }: Props) {
           id="setup"
           className="container mx-auto scroll-mt-8 px-5 py-16 lg:px-20 lg:py-24"
         >
-          <NodeSetupBuilder labels={builderLabels} />
+          <NodeSetupBuilder labels={builderLabels} files={files} />
         </section>
 
         <section className="bg-surface-sunken">
@@ -189,7 +170,7 @@ export default async function RunANode({ params }: Props) {
             <p className="mt-3 text-lg text-ink-soft">{t("operateLead")}</p>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {operate.map((item) => (
-                <div key={item.label} className="flex flex-col gap-2">
+                <div key={item.label} className="flex min-w-0 flex-col gap-2">
                   <span className="text-sm font-medium text-ink">
                     {item.label}
                   </span>
