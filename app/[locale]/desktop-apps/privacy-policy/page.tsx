@@ -7,6 +7,8 @@ import { OG_IMAGE, localizedAlternates, localizedUrl } from '@/lib/metadata';
 
 const i18nNamespaces = ['privacy-policy-desktop'];
 const PATH = '/desktop-apps/privacy-policy';
+const REPO_URL = 'https://github.com/Sintrop/sintrop-core';
+const CONTACT_URL = `${REPO_URL}/issues`;
 
 type Props = {
     params: Promise<{ locale: string }>
@@ -35,7 +37,7 @@ export async function generateMetadata(
     }
 }
 
-export default async function PrivacyPolicyDesktopApps({ params }: Props) {
+export default async function PrivacyPolicySintropCore({ params }: Props) {
     const { locale } = await params;
     const { t, resources } = await initTranslations(locale, i18nNamespaces);
 
@@ -76,14 +78,10 @@ export default async function PrivacyPolicyDesktopApps({ params }: Props) {
                 <p className="mb-2">{t('privacy.publicIntro')}</p>
                 <ul className="list-disc pl-6 mb-4 space-y-2">
                     <li>{t('privacy.publicAddress')}</li>
-                    <li>{t('privacy.publicProfile')}</li>
-                    <li>{t('privacy.publicArea')}</li>
+                    <li>{t('privacy.publicContracts')}</li>
                 </ul>
                 <p className="mb-4">{t('privacy.publicFiles')}</p>
                 <p className="mb-4 font-bold">{t('privacy.publicWarning')}</p>
-
-                <h2 className="text-2xl font-bold mt-10 mb-2">{t('privacy.cameraTitle')}</h2>
-                <p className="mb-4">{t('privacy.camera')}</p>
 
                 <h2 className="text-2xl font-bold mt-10 mb-2">{t('privacy.servicesTitle')}</h2>
                 <p className="mb-2">{t('privacy.servicesIntro')}</p>
@@ -92,7 +90,6 @@ export default async function PrivacyPolicyDesktopApps({ params }: Props) {
                     <li>{t('privacy.servicesIpfs')}</li>
                     <li>{t('privacy.servicesMetamask')}</li>
                     <li>{t('privacy.servicesGithub')}</li>
-                    <li>{t('privacy.servicesSatellite')}</li>
                 </ul>
 
                 <h2 className="text-2xl font-bold mt-10 mb-2">{t('privacy.rightsTitle')}</h2>
@@ -106,8 +103,14 @@ export default async function PrivacyPolicyDesktopApps({ params }: Props) {
 
                 <h2 className="text-2xl font-bold mt-10 mb-2">{t('privacy.sourceTitle')}</h2>
                 <p className="mb-2">{t('privacy.source')}</p>
-                <a href="https://github.com/Sintrop" target="_blank" rel="noopener noreferrer" className="underline text-blue-500">
-                    https://github.com/Sintrop
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="underline text-blue-500">
+                    {REPO_URL}
+                </a>
+
+                <h2 className="text-2xl font-bold mt-10 mb-2">{t('privacy.contactTitle')}</h2>
+                <p className="mb-2">{t('privacy.contact')}</p>
+                <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="underline text-blue-500">
+                    {CONTACT_URL}
                 </a>
             </main>
 
